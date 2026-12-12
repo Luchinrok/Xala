@@ -2,7 +2,7 @@
 // Quan afegeixis fitxers nous (jocs, dades), inclou-los a ASSETS
 // i puja la versió de CACHE per forçar l'actualització.
 
-const CACHE = 'xala-v161';
+const CACHE = 'xala-v162';
 const ASSETS = [
   './',
   './index.html',

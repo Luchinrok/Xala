@@ -26,7 +26,8 @@ export default {
   instructions: [
     'El monopatí va carrer avall tot sol, cada cop més de pressa.',
     'Toca la pantalla per saltar. Si mantens el dit, salta més alt. A l\'aire pots tornar a tocar per fer un doble salt.',
-    'Salta els cons, les botes, els bancs i les caixes. Les pancartes, passa-les per sota: si saltes, t\'hi encastes.',
+    'Salta els cons, les botes, els bancs, les caixes i els ocells que volen baix. Les pancartes i els ocells alts, passa-hi per sota: si saltes, t\'hi encastes.',
+    'Als entarimats hi pots pujar d\'un salt (a dalt hi ha caramels) o passar-hi per sota. Quan s\'acaben, caus.',
     'Cada metre és un punt i cada caramel en val 10.',
     'Amb teclat: Espai o la fletxa amunt.',
   ],
@@ -170,6 +171,7 @@ export default {
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
       houses();
       bunting();
+      for (const p of g.plats) stage(p);
       for (const o of g.obs) obstacle(o);
       for (const c of g.candies) candy(c.x, sy(c.y), 1);
       for (const p of g.pops) { ctx.globalAlpha = p.t / 18; candy(p.x, sy(p.y) - (18 - p.t) * 1.5, 1 + (18 - p.t) / 18); }
@@ -223,7 +225,9 @@ export default {
     function obstacle(o) {
       const { paper, paper2, ink, coral } = colors;
       ctx.lineWidth = 2; ctx.strokeStyle = ink; ctx.lineJoin = 'round';
-      const x = o.x, base = GROUND;
+      const x = o.x, base = sy(o.y1);
+      if (o.type === 'ocell') return bird(o);
+      o.h = o.y2 - o.y1;
       if (o.type === 'con' || o.type === 'cons') {
         const n = o.type === 'cons' ? 2 : 1;
         for (let i = 0; i < n; i++) {
@@ -249,7 +253,7 @@ export default {
           ctx.beginPath(); ctx.moveTo(x + 3, yy + 3); ctx.lineTo(x + o.w - 3, yy + hh - 3); ctx.moveTo(x + o.w - 3, yy + 3); ctx.lineTo(x + 3, yy + hh - 3); ctx.stroke();
         }
       } else if (o.type === 'pancarta') {
-        const top = sy(o.clear + o.h), bot = sy(o.clear);
+        const top = sy(o.y2), bot = sy(o.y1);
         ctx.strokeStyle = ink; ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.moveTo(x + 4, 18); ctx.lineTo(x + 4, top); ctx.moveTo(x + o.w - 4, 18); ctx.lineTo(x + o.w - 4, top); ctx.stroke();
         ctx.fillStyle = coral; ctx.lineWidth = 2;
@@ -257,6 +261,39 @@ export default {
         ctx.fillStyle = paper; ctx.font = '700 10px "Hanken Grotesk", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText('FESTA', x + o.w / 2, (top + bot) / 2 + 1);
       }
+    }
+
+    // entarimat de festa: tauló corall, potes al fons (s'hi passa per sota)
+    function stage(p) {
+      const { paper2, ink, coral } = colors;
+      const top = sy(p.top);
+      ctx.globalAlpha = 0.35; ctx.fillStyle = ink;
+      for (let lx = p.x + 10; lx < p.x + p.w - 6; lx += 46) ctx.fillRect(lx, top + 8, 3, GROUND - top - 8);
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = 2; ctx.strokeStyle = ink;
+      ctx.fillStyle = paper2; ctx.fillRect(p.x, top + 4, p.w, 6); ctx.strokeRect(p.x, top + 4, p.w, 6);
+      ctx.fillStyle = coral; ctx.fillRect(p.x, top, p.w, 5); ctx.strokeRect(p.x, top, p.w, 5);
+      // garlanda per sota del tauló
+      ctx.fillStyle = '#FFC828';
+      for (let gx = p.x + 6; gx < p.x + p.w - 6; gx += 16) { ctx.beginPath(); ctx.moveTo(gx, top + 10); ctx.lineTo(gx + 8, top + 10); ctx.lineTo(gx + 4, top + 16); ctx.closePath(); ctx.fill(); }
+    }
+
+    // ocell que vola cap a tu, batent les ales
+    function bird(o) {
+      const { paper, ink } = colors;
+      const cx = o.x + o.w / 2, cy = sy((o.y1 + o.y2) / 2);
+      const up = Math.floor((g.t + o.x) / 7) % 2 === 0;
+      ctx.lineWidth = 2; ctx.strokeStyle = ink; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.fillStyle = ink;
+      ctx.beginPath(); ctx.ellipse(cx, cy, 10, 6, 0, 0, 7); ctx.fill();
+      // cua cap a la dreta (vola cap a l'esquerra)
+      ctx.beginPath(); ctx.moveTo(cx + 8, cy); ctx.lineTo(cx + 15, cy - 4); ctx.lineTo(cx + 15, cy + 3); ctx.closePath(); ctx.fill();
+      // ala
+      ctx.beginPath(); ctx.moveTo(cx - 2, cy - 2); ctx.lineTo(cx + 5, up ? cy - 13 : cy + 9); ctx.lineTo(cx + 7, cy - 1); ctx.stroke();
+      // bec i ull
+      ctx.fillStyle = '#FFC828';
+      ctx.beginPath(); ctx.moveTo(cx - 9, cy - 2); ctx.lineTo(cx - 15, cy); ctx.lineTo(cx - 9, cy + 2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = paper; ctx.beginPath(); ctx.arc(cx - 5, cy - 2, 1.6, 0, 7); ctx.fill();
     }
 
     // caramel embolicat
