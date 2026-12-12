@@ -13,7 +13,7 @@ Jocs per a la colla, per a dos i per jugar sol. En català i sense anuncis.
 
 ## Descripció completa (màx. 4000)
 
-Xala! és un aplec de 39 jocs en català per passar-ho bé: amb la colla, cara a cara o tu sol. Sense anuncis, sense comptes i funciona sense connexió.
+Xala! és un aplec de 40 jocs en català per passar-ho bé: amb la colla, cara a cara o tu sol. Sense anuncis, sense comptes i funciona sense connexió.
 
 🎉 JOCS DE FESTA (passa el mòbil)
 • Llops: de 5 a 16 jugadors. De nit els llops ataquen; de dia, el poble vota. El mòbil fa de narrador.
