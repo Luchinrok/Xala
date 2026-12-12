@@ -146,7 +146,9 @@ export function openRanking({ joc, title, variants = [], variant, fmt = (p) => p
           + (mine && !inTop ? `<li class="rank-gap" aria-hidden="true">···</li>${row(mine.pos, mine, true)}` : '')
         : '<li class="muted">Encara no hi ha ningú. Sigues el primer!</li>';
     } catch (e) {
-      if (box.isConnected) list.innerHTML = '<li class="muted">Sense connexió: el rànquing es veu quan hi ha internet.</li>';
+      if (box.isConnected) list.innerHTML = navigator.onLine === false
+        ? '<li class="muted">Sense connexió: el rànquing es veu quan hi ha internet.</li>'
+        : '<li class="muted">Ara mateix el rànquing no respon. Torna-ho a provar més tard: les teves puntuacions no es perden.</li>';
     }
   }
   render();
