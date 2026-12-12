@@ -1437,6 +1437,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.
 .drac-board { width: min(100%, calc((100dvh - 240px) * var(--ar, .6667))); margin: 4px auto 0; border: 3px solid var(--ink);
   border-radius: var(--r-sm); overflow: hidden; box-shadow: var(--shadow); touch-action: none; user-select: none; -webkit-user-select: none; }
 .drac-board canvas { display: block; }
+/* Monopatí: el tauler és apaïsat; la resta de la pantalla també salta (vegeu monopati.js) */
+.mono-board { margin-top: 10px; }
 
 /* ============================================================
    Petards amagats: caselles tapades (aixecades) i destapades (planes)

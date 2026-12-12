@@ -26,6 +26,7 @@ import traca from './traca.js';
 import xifra from './xifra.js';
 import serp from './serp.js';
 import drac from './drac.js';
+import monopati from './monopati.js';
 import petards from './petards.js';
 import trencamurs from './trencamurs.js';
 import macedonia from './macedonia.js';
@@ -54,7 +55,7 @@ const gameInstructions = (g) => g.instructions || [];
 const PARTY_GAMES = [impostor, endevinala, bomba, quiprobable, aescena, passaparaula, llops, dibuixa, jomai];
 const DUO_GAMES = [vaixells, tresenratlla, connecta4, dames, puntsicaixes, escacs, gravetat, flipers, marro, girales, sembra];
 // Fes-la caure (rodola*.js) s'ha tret el 14-11-2026: el codi es guarda per més endavant.
-const SOLO_GAMES = [encaixa, memory, sudoku, joc2048, sopa, penjat, mat2, traca, xifra, serp, drac, petards, trencamurs, macedonia, pinzellada, paraula, pixelats, colors];
+const SOLO_GAMES = [encaixa, memory, sudoku, joc2048, sopa, penjat, mat2, traca, xifra, serp, drac, monopati, petards, trencamurs, macedonia, pinzellada, paraula, pixelats, colors];
 
 // ---------- música de fons (tota l'app) ----------
 // Comença amb el primer toc (iOS només deixa sonar després d'un gest) i es pot
@@ -321,6 +322,8 @@ function glyph(id) {
     rodola:     '<circle cx="13" cy="11" r="6" fill="none" stroke-width="3"/><path d="M6 22l14 5" stroke-width="3"/><path d="M22 24h12l-2 12h-8z" fill="none" stroke-width="3"/>',
     // El Drac: un drac amb una ala i espurnes
     drac:       '<ellipse cx="19" cy="22" rx="10" ry="7" stroke-width="3"/><path d="M17 19l4-9 4 9" stroke-width="3"/><circle cx="29" cy="17" r="5" stroke-width="3"/><path d="M8 24l-4 2M8 28l-3 4" stroke-width="3"/>',
+    // Monopatí: una taula amb dues rodes i una fletxa de salt
+    monopati:   '<path d="M6 27h28" stroke-width="3.4"/><circle cx="12" cy="32" r="2.6" fill="currentColor" stroke="none"/><circle cx="28" cy="32" r="2.6" fill="currentColor" stroke="none"/><path d="M14 20q6-14 12 0" stroke-width="2.6"/><path d="M22.5 13.5l3.5 6.5-7 .5" stroke-width="2.6"/>',
     // Petards amagats: un petard amb la metxa i una bandera
     petards:    '<circle cx="16" cy="24" r="9" stroke-width="3"/><path d="M21 16l4-5" stroke-width="3"/><path d="M28 34V8l8 4-8 4" stroke-width="3"/>',
     // Totxos (trencamurs): maons, una pilota i la pala
