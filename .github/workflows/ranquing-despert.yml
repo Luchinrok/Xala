@@ -1,0 +1,27 @@
+# Supabase posa en pausa els projectes gratuïts que passen uns dies amb poca activitat.
+# Aquesta tasca llegeix el rànquing cada dia perquè no s'aturi. Només llegeix: no toca cap puntuació.
+# Si falla, el projecte deu estar en pausa: supabase.com/dashboard > projecte > «Restore project».
+name: Rànquing despert
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  llegeix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Llegeix el rànquing
+        env:
+          URL: https://fpnzlfxlpjovldlrxtav.supabase.co/rest/v1
+          # Clau «publishable» (pública), la mateixa de ranking.js
+          KEY: sb_publishable_-mPBmnwKvDFa6JL3j5U5Xw_FzBFVBzb
+        run: |
+          for q in 'punts?select=joc&order=creat.desc&limit=5' 'millors?select=joc,punts&limit=5'; do
+            curl --fail --silent --show-error --max-time 30 --retry 3 --retry-delay 10 --retry-all-errors \
+              -o /dev/null -w '%{http_code}\n' -H "apikey: $KEY" "$URL/$q"
+          done
